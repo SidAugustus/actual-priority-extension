@@ -1,0 +1,64 @@
+{
+  "manifestVersion": 1,
+  "id": "calculated-priority-extension",
+  "version": "1.1.19",
+  "name": "Calculated Priority Extension",
+  "publisher": "Siddharth-01",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "description": "Automatically calculates 'Calculated Priority' based on Severity and Impact fields in Bug work items.",
+  "public": true,
+  "categories": ["Azure Boards"],
+  "scope": ["vso.work",
+    "vso.work_write"],
+  "files": [
+    {
+      "path": "index.html",
+      "addressable": true
+    },
+    {
+      "path": "index.js",
+      "addressable": true
+    },
+    {
+      "path": "node_modules/azure-devops-extension-sdk/SDK.min.js",
+      "addressable": true,
+      "packagePath": "SDK.min.js"
+    },
+    {
+      "path": "node_modules/vss-web-extension-sdk/lib",
+      "addressable": true,
+      "packagePath": "lib"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "calculated-priority-extension",
+      "type": "ms.vss-work-web.work-item-form-notifications",
+      "targets": ["ms.vss-work-web.work-item-form"],
+      "properties": {
+        "name": "Calculated Priority Extension",
+        "uri": "index.html"
+      },
+      "constraints": [
+        {
+          "name": "WorkItemType",
+          "properties": {
+          "workItemTypes": ["Bug"]
+              }
+        }
+      ]
+    }
+  ],
+  "icons": {
+    "default": "image/illuminati.png"
+  },
+  "content": {
+        "details":{
+            "path":"overview.md"
+        }
+    }
+}
